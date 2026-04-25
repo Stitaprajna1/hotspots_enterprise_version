@@ -1,5 +1,6 @@
 from geopy.distance import geodesic
 from geopy.geocoders import Nominatim
+import logging
 
 
 def get_latitude_longitude_for_address(address):
