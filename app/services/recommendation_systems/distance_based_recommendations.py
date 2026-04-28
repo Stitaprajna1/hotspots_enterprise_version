@@ -1,5 +1,5 @@
 from geopy.distance import geodesic
-from services.recommendation_systems.base import BaseRecommender
+from app.services.recommendation_systems.base import BaseRecommender
 import logging
 
 class DistanceBasedRecommendations(BaseRecommender):

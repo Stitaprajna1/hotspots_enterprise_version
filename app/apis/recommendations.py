@@ -1,9 +1,11 @@
 
 from fastapi import APIRouter
 from app.models.schema import LocationRequest
+from app.services.recommendation import Recommendations
 
 router = APIRouter(prefix="/recommend", tags=["recommendations"])
-
-@router.post("recommend/")
+recommender = Recommendations()
+@router.post("/")
 def recommend(request: LocationRequest):
-    return get_recommendations(request)
+    
+    return recommender.recommend(request)
