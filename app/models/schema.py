@@ -1,5 +1,5 @@
 from pydantic import BaseModel
 
-def LocationRequest(BaseModel):
+class LocationRequest(BaseModel):
     lat: float
     long: float
