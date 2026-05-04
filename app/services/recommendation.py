@@ -6,4 +6,4 @@ class Recommendations:
     
     def recommend(self, request):
         recommendations = self.distance_based_recommender.recommend(request)
-        return recommendations
+        return {'recommendations': recommendations}
