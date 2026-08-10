@@ -22,8 +22,9 @@ def get_user_and_item_embeddings(user_item_matrix: np.ndarray):
 
     return user_embedding, item_embedding
 
-# if __name__ == '__main__':
-#     import pandas as pd
-#     df = pd.read_csv('data/user_rating_matrix_df.csv')
-#     user_item_matrix = df.values
-#     user_embedding, item_embedding = get_user_and_item_embeddings(user_item_matrix)
+if __name__ == '__main__':
+    import pandas as pd
+    df = pd.read_csv('data/user_rating_matrix_df.csv')
+    user_item_matrix = df.values
+    user_embedding, item_embedding = get_user_and_item_embeddings(user_item_matrix)
+    print(user_embedding.shape)

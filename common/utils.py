@@ -66,7 +66,7 @@ def get_secrets_postgres():
     return secret
 
 def connect_to_rds():
-
+    
     secret = get_secrets_postgres()
     connection = psycopg.connect(
         host=secret['host'],
