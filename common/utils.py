@@ -5,11 +5,14 @@ from botocore.config import Config
 from common.logger import get_logger
 import io
 import pandas as pd
+import psycopg
+import json
 
 logger = get_logger('ml_service')
 
 AWS_BUCKET_RECOMMENDATION_ENGINE_DATA = os.getenv('AWS_BUCKET_RECOMMENDATION_ENGINE_DATA')
 AWS_REGION = os.getenv('AWS_REGION')
+AWS_SECRETS_ID = os.getenv('AWS_SECRETS_ID')
 congif = Config(signature_version='s3v4')
 s3 = boto3.client('s3', region=AWS_REGION, config=congif)
 load_dotenv()
@@ -37,7 +40,6 @@ def safe_read_csv(file_content):
     logger.warning('CSV unreadable, returning empty dataframe')
     return pd.DataFrame()
 
-
 def download_file_from_s3(scr_file_path, dest_file_path, bucket=None):
     s3_bucket = bucket if bucket else AWS_BUCKET_RECOMMENDATION_ENGINE_DATA
     s3.download_file(s3_bucket, scr_file_path, dest_file_path)
@@ -53,3 +55,24 @@ def inmemory_download_s3(key, sheet_name=None, bucket=None):
         return data
     else:
         logger.error('No other file type is supported other than CSV. Please upload a CSV file')
+
+def get_secrets_postgres():
+    client = boto3.client('secretsmanager')
+
+    response = client.get_secret_values(
+        SecretId=AWS_SECRETS_ID
+    )
+    secret = json.loads(response['SecretString'])
+    return secret
+
+def connect_to_rds():
+
+    secret = get_secrets_postgres()
+    connection = psycopg.connect(
+        host=secret['host'],
+        port=secret['port'],
+        dbname=secret['dbname'],
+        user=secret['username'],
+        password=secret['password']
+    )
+    return connection
