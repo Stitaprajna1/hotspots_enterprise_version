@@ -9,7 +9,7 @@ def get_user_and_item_embeddings(user_item_matrix: np.ndarray):
     user_item_matrix = csr_matrix(user_item_matrix)
 
     model = implicit.als.AlternatingLeastSquares(
-        factors=32,
+        factors=64,
         iterations=15,
         regularization=0.05,
         random_state=42
