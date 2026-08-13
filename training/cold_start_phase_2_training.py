@@ -3,7 +3,7 @@ from torch.optim import Adam
 from torch.utils.data import TensorDataset
 from torch import nn
 
-def apply_dropout():
+def apply_dropout_batchwise():
     pass
 
 def train(model, lr, epochs, dataloader):

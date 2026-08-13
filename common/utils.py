@@ -76,3 +76,19 @@ def connect_to_rds():
         password=secret['password']
     )
     return connection
+
+def get_user_item_interaction_for_training(user_item_matrix_df):
+    """
+        input: (item_id_1, item_id_2, ...)
+        output: (user_id, item_id, ranking)
+    """
+    item_ids = user_item_matrix_df.columns
+    user_item_matrix_df['user_id'] = user_item_matrix_df.index
+    user_item_interaction_df =  pd.melt(user_item_matrix_df,
+                                        id_vars=['user_id'],
+                                        value_vars=item_ids,
+                                        var_name='item_id',
+                                        value_name='rating')
+    user_item_interaction_df = user_item_interaction_df[user_item_interaction_df['rating']>0]
+    return user_item_interaction_df
+

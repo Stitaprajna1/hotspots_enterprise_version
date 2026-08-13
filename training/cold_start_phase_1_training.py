@@ -28,3 +28,5 @@ if __name__ == '__main__':
     user_item_matrix = df.values
     user_embedding, item_embedding = get_user_and_item_embeddings(user_item_matrix)
     print(user_embedding.shape)
+    # print(user_embedding[0].shape)
+    print(item_embedding.shape)
