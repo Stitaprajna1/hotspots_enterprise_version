@@ -14,7 +14,7 @@ async def get_top_k_plot_recommendations_for_user(request:TopKPlotsRecommedation
 
     try:
         top_k_plots = get_top_k_plot_recommendations(user_embedding, user_metadata, item_embedding, item_metadata, k)
-        response_lst = [{"plot_id":row[1], "relevance_score": row[0]} for row in top_k_plots]
+        response_lst = [{"plot_id":int(row[1]), "relevance_score": float(row[0])} for row in top_k_plots]
         response_body = {"status": 200,"top_k_plots": response_lst}
         return {"response": response_body}
 

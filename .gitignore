@@ -3,6 +3,7 @@
 /.venv
 /checkpoints
 /logs
+/test
 
 # databases
 *.db

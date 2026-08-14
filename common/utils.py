@@ -129,3 +129,9 @@ def get_dimensions(*args):
     for vec in args:
         dimension.append(vec.shape[1])
     return tuple(dimension)
+
+def convert_list_to_tensor(*args):
+    all_lists = []
+    for lst in args:
+        all_lists.append(torch.tensor(lst))
+    return tuple(all_lists)
