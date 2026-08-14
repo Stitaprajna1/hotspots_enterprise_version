@@ -44,7 +44,7 @@ def inmemory_download_s3(key, sheet_name=None, bucket=None):
 
     if ext == '.csv':
         data = pd.read_csv(file_content)
-        logger.info('Sucessfully loaded CSV file from s3')
+        logger.info('Successfully loaded CSV file from s3')
         return data
     else:
         logger.error('No other file type is supported other than CSV. Please upload a CSV file')
@@ -108,7 +108,7 @@ def load_data_from_s3():
         
     return df, user_metadata, item_metadata
 
-def save_model_to_s3_bucket(model, bucket=AWS_BUCKER_FOR_ML_MODELS):
+def save_pt_model_to_s3(model, model_path, bucket=AWS_BUCKER_FOR_ML_MODELS):
     buffer = io.BytesIO()
     torch.save(model.state_dict(), buffer)
     buffer.seek(0)
@@ -116,6 +116,19 @@ def save_model_to_s3_bucket(model, bucket=AWS_BUCKER_FOR_ML_MODELS):
     s3.upload_fileobj(
         buffer,
         bucket,
-        'cold_start_recommendation_model.pt'
+        model_path
     )
+    
+def load_pytorch_model_from_s3(model, model_key, bucket=AWS_BUCKER_FOR_ML_MODELS):
+    response = s3.get_object(
+        Bucket=bucket,
+        Key=model_key
+    )
+
+    model_content = io.BytesIO(response['Body'].read())
+    model_state_dict = torch.load(model_content, map_location='cpu')
+    model.load_state_dict(model_state_dict)
+    model.eval()
+    return model
+
     

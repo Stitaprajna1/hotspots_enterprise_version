@@ -2,6 +2,7 @@ import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
 import torch
 import numpy as np
+import yaml
 
 
 def get_user_item_interaction(user_item_matrix_df):
@@ -111,3 +112,20 @@ def get_user_and_item_data(batch_input, dataset):
     item_embedding = torch.tensor(dataset['item']['embedding'][item_ids,:], dtype=torch.float32)
 
     return user_metadata, user_embedding, item_metadata, item_embedding
+
+def get_model_config():
+    with open('configs/config.yml', 'r') as file:
+        config = yaml.safe_load(file)
+    
+    user_embedding_dim = config['model']['user_embedding_dim']
+    item_metadata_dim = config['model']['item_metadata_dim']
+    item_embedding_dim = config['model']['item_embedding_dim']
+    user_metadata_dim = config['model']['user_metadata_dim']
+
+    return user_embedding_dim, user_metadata_dim, item_embedding_dim, item_metadata_dim
+
+def get_dimensions(*args):
+    dimension = []
+    for vec in args:
+        dimension.append(vec.shape[1])
+    return tuple(dimension)

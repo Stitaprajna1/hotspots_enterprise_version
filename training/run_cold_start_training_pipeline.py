@@ -1,6 +1,6 @@
 from .cold_start_phase_1_training import get_user_and_item_embeddings
-from common.utils import preprocess_metadata, get_user_item_interaction
-from common.s3_utils import load_data_from_s3, save_model_to_s3_bucket
+from common.utils import preprocess_metadata, get_user_item_interaction, get_dimensions
+from common.s3_utils import get_all_files_from_s3_bucket, load_data_from_s3, save_pt_model_to_s3
 from torch.utils.data import TensorDataset, DataLoader
 import torch
 from models.DropOutNetModel import DropoutNetModel
@@ -35,10 +35,8 @@ def run():
         'item': {'metadata': item_metadata, 'embedding': item_embedding}
         }
 
-    user_embedding_dim = user_embedding.shape[1]
-    item_embedding_dim = item_embedding.shape[1]
-    user_metadata_dim = user_metadata.shape[1]
-    item_metadata_dim = item_metadata.shape[1]-1
+    user_embedding_dim, user_metadata_dim, item_embedding_dim, item_metadata_dim = get_dimensions(user_embedding,user_metadata,item_embedding,item_metadata)
+    item_metadata_dim -= 1
 
     model = DropoutNetModel(user_embedding_dim=user_embedding_dim,
                             item_embedding_dim=item_embedding_dim,
@@ -49,7 +47,7 @@ def run():
     train(model, lr=3e-4, epochs=10, dataloader=dataloader, metadata=metadata)
     logger.info('Successfully completed Second Cold-Start Training...')
 
-    save_model_to_s3_bucket(model)
+    save_pt_model_to_s3(model, model_path='cold_start_recommendation_model.pt')
     logger.info('successfully saved the Cold-Start Model to s3')
 
 if __name__ == '__main__':

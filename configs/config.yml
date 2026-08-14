@@ -1,0 +1,6 @@
+model:
+  user_embedding_dim: 64
+  item_metadata_dim: 7
+  item_embedding_dim: 64
+  user_metadata_dim: 12
+
