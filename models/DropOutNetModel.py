@@ -8,9 +8,9 @@ class DropoutNetModel(nn.Module):
 
         self.user_embedding_network = nn.Sequential(
             nn.Linear(user_embedding_dim, 32),
-            self.relu(),
+            self.relu,
             nn.Linear(32, 16),
-            nn.relu()
+            self.relu
         )
         
         self.user_metadata_network = nn.Sequential(
@@ -50,15 +50,6 @@ class DropoutNetModel(nn.Module):
             self.relu
         )
         
-        # # 6 + 6 = 12
-        # self.user_item_network = nn.Sequential(
-        #     nn.Linear(12, 6),
-        #     self.relu,
-        #     nn.Linear(6, 3),
-        #     self.relu,
-        #     nn.Linear(3, 1)
-        # )
-        
     
     def forward(self, item_embedding, item_metadata, user_metadata, user_embedding):
         # user
@@ -76,8 +67,7 @@ class DropoutNetModel(nn.Module):
         user_vector = self.user_network(combined_user_latent_space)
         item_vector = self.items_network(combined_item_latent_space)
 
-        relevance_score = torch.dot(user_vector, item_vector)
-        # combined_user_item_vector = torch.cat((user_vector, item_vector), dim=-1)
-        # relevance_score = self.user_item_network(combined_user_item_vector)
+        # relevance_score = torch.dot(user_vector.squeeze(), item_vector.squeeze())
+        relevance_score = (user_vector*item_vector).sum(dim=1)
 
         return relevance_score
