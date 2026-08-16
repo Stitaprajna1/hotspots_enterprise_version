@@ -1,6 +1,6 @@
 # data directories
 /data
-/.venv
+/hotplots_env
 /checkpoints
 /logs
 /test
